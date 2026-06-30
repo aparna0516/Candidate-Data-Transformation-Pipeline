@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Candidate Data Transformation Pipeline</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Deterministic candidate transformation</p>
+          <h1>Candidate Data Transformation Pipeline</h1>
+          <p class="subtitle">Merge structured and unstructured candidate data into a single canonical profile.</p>
+        </div>
+        <div class="hero-metrics" aria-label="Pipeline capabilities">
+          <span>Parsing</span>
+          <span>Normalization</span>
+          <span>Merge</span>
+          <span>Provenance</span>
+        </div>
+      </section>
+
+      <section class="upload-panel">
+        <form id="transform-form">
+          <div class="upload-grid">
+            <label class="drop-zone" for="recruiter_csv">
+              <input id="recruiter_csv" name="recruiter_csv" type="file" accept=".csv">
+              <span class="drop-icon">CSV</span>
+              <strong>Recruiter CSV</strong>
+              <span class="file-name" data-file-name="recruiter_csv">Drop or choose a CSV file</span>
+            </label>
+            <label class="drop-zone" for="resume_pdf">
+              <input id="resume_pdf" name="resume_pdf" type="file" accept=".pdf">
+              <span class="drop-icon">PDF</span>
+              <strong>Resume PDF</strong>
+              <span class="file-name" data-file-name="resume_pdf">Drop or choose a PDF file</span>
+            </label>
+            <label class="drop-zone" for="projection_config">
+              <input id="projection_config" name="projection_config" type="file" accept=".json">
+              <span class="drop-icon">JSON</span>
+              <strong>Projection Config</strong>
+              <span class="file-name" data-file-name="projection_config">Optional JSON config</span>
+            </label>
+          </div>
+          <button class="primary-button" type="submit">Transform Candidate</button>
+        </form>
+      </section>
+
+      <section class="pipeline-card">
+        <div class="section-heading">
+          <div>
+            <h2>Pipeline Visualization</h2>
+            <p>Stages move from waiting to running to completed as the transformation executes.</p>
+          </div>
+          <span id="run-state" class="status-pill waiting">Waiting</span>
+        </div>
+        <ol id="pipeline" class="pipeline">
+          {% for stage in stages %}
+          <li class="stage waiting" data-stage="{{ loop.index0 }}">
+            <span class="stage-index">{{ loop.index }}</span>
+            <div>
+              <strong>{{ stage }}</strong>
+              <small>Waiting</small>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+        <div id="messages" class="messages" hidden></div>
+      </section>
+
+      <section id="results" class="results" hidden>
+        <section class="summary-grid">
+          <article class="candidate-card">
+            <p class="eyebrow">Candidate Summary</p>
+            <h2 id="candidate-name">Unknown Candidate</h2>
+            <p id="candidate-headline" class="muted">No headline available</p>
+            <dl class="summary-list">
+              <div><dt>Location</dt><dd id="candidate-location">null</dd></div>
+              <div><dt>Years</dt><dd id="candidate-years">null</dd></div>
+              <div><dt>Overall Confidence</dt><dd id="candidate-confidence">0%</dd></div>
+            </dl>
+          </article>
+          <article class="confidence-card">
+            <p class="eyebrow">Confidence</p>
+            <div class="score-ring" id="score-ring" style="--score: 0">
+              <span id="overall-score">0%</span>
+            </div>
+            <div id="field-confidence" class="confidence-bars"></div>
+          </article>
+        </section>
+
+        <section class="detail-grid">
+          <article class="card">
+            <h2>Contact</h2>
+            <div id="contact-list" class="stack"></div>
+          </article>
+          <article class="card">
+            <h2>Skills</h2>
+            <div id="skills-list" class="badge-row"></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <h2>Merge Across Sources</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Canonical Field</th>
+                  <th>Recruiter CSV</th>
+                  <th>Resume PDF</th>
+                  <th>Final Selected Value</th>
+                  <th>Decision</th>
+                </tr>
+              </thead>
+              <tbody id="merge-table"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="detail-grid">
+          <article class="card">
+            <h2>Experience</h2>
+            <div id="experience-list" class="timeline"></div>
+          </article>
+          <article class="card">
+            <h2>Education</h2>
+            <div id="education-list" class="timeline"></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <h2>Field Provenance</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Source</th>
+                  <th>Extraction Method</th>
+                  <th>Confidence</th>
+                </tr>
+              </thead>
+              <tbody id="provenance-table"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="detail-grid">
+          <article class="card">
+            <h2>Validation</h2>
+            <div id="validation-list" class="stack"></div>
+          </article>
+          <article class="card">
+            <h2>Projection Information</h2>
+            <div id="projection-info" class="stack"></div>
+          </article>
+        </section>
+
+        <section class="card json-card">
+          <div class="section-heading">
+            <div>
+              <h2>Raw Canonical JSON</h2>
+              <p>Canonical model remains independent from projection output.</p>
+            </div>
+            <div class="button-row">
+              <button id="copy-json" class="secondary-button" type="button">Copy JSON</button>
+              <button id="download-json" class="secondary-button" type="button">Download JSON</button>
+            </div>
+          </div>
+          <pre><code id="raw-json"></code></pre>
+        </section>
+      </section>
+    </main>
+    <script src="{{ url_for('static', path='app.js') }}"></script>
+  </body>
+</html>
