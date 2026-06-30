@@ -1,0 +1,18 @@
+{
+  "fields": [
+    "candidate_id",
+    "full_name",
+    "emails",
+    "phones",
+    "location",
+    "headline",
+    "years_experience",
+    "skills",
+    "experience",
+    "education",
+    "links"
+  ],
+  "include_confidence": true,
+  "include_provenance": true,
+  "on_missing": "null"
+}

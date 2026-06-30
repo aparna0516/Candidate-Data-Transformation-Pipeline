@@ -1,0 +1,30 @@
+{
+  "headline": "Programmer Analyst Trainee Intern",
+  "id": "cand_3e191571b06f",
+  "name": "Aparna Pendyal",
+  "overall_confidence": 0.883,
+  "primary_email": "aparnapendyal@gmail.com",
+  "primary_phone": "+916300419602",
+  "skill_summary": "Python, Java, JavaScript, SQL, Bash, FastAPI, Docker, Git, Pandas, NumPy, TensorFlow, AWS, Ec2, S3, Redshift, Glue, Lambda, MongoDB, PowerBI",
+  "skills": [
+    "Python",
+    "Java",
+    "JavaScript",
+    "SQL",
+    "Bash",
+    "FastAPI",
+    "Docker",
+    "Git",
+    "Pandas",
+    "NumPy",
+    "TensorFlow",
+    "AWS",
+    "Ec2",
+    "S3",
+    "Redshift",
+    "Glue",
+    "Lambda",
+    "MongoDB",
+    "PowerBI"
+  ]
+}

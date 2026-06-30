@@ -1,0 +1,136 @@
+{
+  "candidate_id": "cand_3e191571b06f",
+  "education": [
+    {
+      "degree": null,
+      "field": null,
+      "graduation_date": null,
+      "institution": "Institute of Aeronautical Engineering"
+    }
+  ],
+  "emails": [
+    "aparnapendyal@gmail.com"
+  ],
+  "experience": [
+    {
+      "company": "Cognizant Technology Solutions",
+      "description": null,
+      "end_date": null,
+      "start_date": null,
+      "title": "Programmer Analyst Trainee Intern"
+    },
+    {
+      "company": "Reliance Industries Limited",
+      "description": null,
+      "end_date": null,
+      "start_date": null,
+      "title": "Functional Analysis Intern"
+    }
+  ],
+  "full_name": "Aparna Pendyal",
+  "headline": "Programmer Analyst Trainee Intern",
+  "links": [
+    "https://github.com/aparna0516"
+  ],
+  "location": null,
+  "overall_confidence": 0.883,
+  "phones": [
+    "+916300419602"
+  ],
+  "provenance": [
+    {
+      "confidence": 0.95,
+      "field": "candidate_id",
+      "method": "direct",
+      "source": "recruiter_csv"
+    },
+    {
+      "confidence": 0.95,
+      "field": "full_name",
+      "method": "direct",
+      "source": "recruiter_csv"
+    },
+    {
+      "confidence": 0.95,
+      "field": "headline",
+      "method": "direct",
+      "source": "recruiter_csv"
+    },
+    {
+      "confidence": 0.8,
+      "field": "years_experience",
+      "method": "regex",
+      "source": "resume_pdf"
+    },
+    {
+      "confidence": 0.97,
+      "field": "phones",
+      "method": "normalized",
+      "source": "recruiter_csv"
+    },
+    {
+      "confidence": 0.97,
+      "field": "emails",
+      "method": "direct",
+      "source": "recruiter_csv"
+    },
+    {
+      "confidence": 0.82,
+      "field": "phones",
+      "method": "normalized",
+      "source": "resume_pdf"
+    },
+    {
+      "confidence": 0.82,
+      "field": "emails",
+      "method": "regex",
+      "source": "resume_pdf"
+    },
+    {
+      "confidence": 0.82,
+      "field": "skills",
+      "method": "normalized",
+      "source": "resume_pdf"
+    },
+    {
+      "confidence": 0.95,
+      "field": "experience",
+      "method": "direct",
+      "source": "recruiter_csv"
+    },
+    {
+      "confidence": 0.8,
+      "field": "education",
+      "method": "regex",
+      "source": "resume_pdf"
+    },
+    {
+      "confidence": 0.8,
+      "field": "links",
+      "method": "regex",
+      "source": "resume_pdf"
+    }
+  ],
+  "skills": [
+    "Python",
+    "Java",
+    "JavaScript",
+    "SQL",
+    "Bash",
+    "FastAPI",
+    "Docker",
+    "Git",
+    "Pandas",
+    "NumPy",
+    "TensorFlow",
+    "AWS",
+    "Ec2",
+    "S3",
+    "Redshift",
+    "Glue",
+    "Lambda",
+    "MongoDB",
+    "PowerBI"
+  ],
+  "years_experience": 1.0
+}

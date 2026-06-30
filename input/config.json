@@ -1,0 +1,31 @@
+{
+  "fields": [
+    {
+      "from": "candidate_id",
+      "name": "id"
+    },
+    {
+      "from": "full_name",
+      "name": "name"
+    },
+    "headline",
+    "skills"
+  ],
+  "mappings": {
+    "primary_email": {
+      "from": "emails",
+      "normalization": "first"
+    },
+    "primary_phone": {
+      "from": "phones",
+      "normalization": "first"
+    },
+    "skill_summary": {
+      "from": "skills",
+      "normalization": "join"
+    }
+  },
+  "include_confidence": true,
+  "include_provenance": false,
+  "on_missing": "null"
+}
